@@ -49,6 +49,7 @@ function App() {
 
   return (
     <div className={dark ? 'site dark' : 'site light'}>
+      <div className="starfield" aria-hidden="true" />
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="header">
         <a className="brand" href="#home" aria-label="LUPINVERSE home">
@@ -76,6 +77,7 @@ function App() {
               <a className="button secondary" href="#about">Discover LUPINVERSE <ArrowDown size={16}/></a>
             </div>
             <div className="hero-proof"><div className="proof-icon"><Shield size={16}/></div><span>Built around ideas. Driven by innovation.</span></div>
+            <div className="hero-metrics"><div><strong>06</strong><span>DESTINATIONS</span></div><i/><div><strong>01</strong><span>CONNECTED UNIVERSE</span></div><i/><div><strong>∞</strong><span>POSSIBILITIES</span></div></div>
           </div>
           <div className="universe-art" aria-label="Abstract digital universe illustration">
             <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
@@ -106,8 +108,8 @@ function App() {
           <div className="project-grid">
             {visibleProjects.map((project, index) => {
               const Icon = project.icon;
-              return <article className={`project-card accent-${project.accent}`} key={project.name} style={{animationDelay: `${index * 65}ms`}}>
-                <div className="card-top"><div className="project-icon"><Icon size={22}/></div><span className="status"><i/>{project.status}</span></div>
+              return <article className={`project-card accent-${project.accent} ${project.featured ? 'featured' : ''}`} key={project.name} style={{animationDelay: `${index * 65}ms`}}>
+                <div className="card-top"><div className="project-icon"><Icon size={22}/></div>{project.featured && <span className="featured-label"><Sparkles size={11}/> FEATURED</span>}<span className="status"><i/>{project.status}</span></div>
                 <div className="card-content"><div className="card-category">{project.category}</div><h3>{project.name}</h3><p>{project.description}</p></div>
                 <a className="card-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}>Explore destination <ArrowUpRight size={17}/></a>
               </article>;
